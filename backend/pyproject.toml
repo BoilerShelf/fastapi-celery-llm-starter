@@ -1,0 +1,50 @@
+[project]
+name = "fastapi-celery-llm-starter-backend"
+version = "0.1.0"
+description = "Slow LLM calls in a Celery worker behind FastAPI, with a job status to poll."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic-settings",
+    "celery[redis]",
+    "redis",
+    "langchain",
+    "langchain-core",
+    "langchain-openai",
+    # Every other provider too, so that a plain `uv sync` is enough to switch between them.
+    "langchain-anthropic",
+    "langchain-google-genai",
+    "langchain-groq",
+    "llama-index-core",
+    "llama-index-llms-openai",
+]
+
+# The provider extras repeat packages listed above, so that the commands in error messages work.
+[project.optional-dependencies]
+anthropic = ["langchain-anthropic"]
+google = ["langchain-google-genai"]
+groq = ["langchain-groq"]
+llamaindex = ["llama-index-core", "llama-index-llms-openai"]
+
+[dependency-groups]
+dev = ["pytest", "httpx", "ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+# FastAPI declares dependencies as Depends(...) defaults.
+ignore = ["B008"]
+
+# For plain pip: without this, setuptools refuses a folder with several top-level packages.
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]

@@ -176,7 +176,9 @@ For your own model, set `MODEL_PROVIDER=custom` and `MODEL_FACTORY=module:functi
 
 **What has been checked.** On 2026-12-29, on Linux, without Docker, with a Redis 8.0.5 server, the API and a real Celery worker, `google_genai` with `gemini-3.5-flash-lite` answered real requests: a short and a long text, and a text that told the model to reply with one other word, which it did not do. Also run: a job sent before the worker started, a worker stopped during a job, a worker killed during a job, a wrong key and no key.
 
-Not run: the Docker files (`docker compose up`), OpenAI (the default), Anthropic, Groq, LlamaIndex and custom models against a real provider, a retry against a real provider, macOS, Windows. Confirm your key and model id on first use.
+On 2026-12-30 `docker compose up` was run on Linux with a stand-in model set through `MODEL_FACTORY`: a finished job, a retry, a refused job, a request without a key, and stopping the worker during a job.
+
+Not run: OpenAI (the default), Anthropic, Groq, LlamaIndex and custom models against a real provider, a retry against a real provider, macOS, Windows. Confirm your key and model id on first use.
 
 ## Configuration
 

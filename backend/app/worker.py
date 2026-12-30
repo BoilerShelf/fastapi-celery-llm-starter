@@ -2,6 +2,8 @@
 
 import logging
 import random
+import sys
+from pathlib import Path
 
 from celery import Celery
 from celery.exceptions import SoftTimeLimitExceeded
@@ -15,6 +17,10 @@ from app.services.summarise import InvalidReply, summarise_text
 
 # A provider's own wait is honoured up to this long.
 MAX_RETRY_WAIT = 60
+
+# The celery command takes this folder off the import path again once it has started, and
+# MODEL_FACTORY needs it to find your module. Appended even if it is there now.
+sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 logger = logging.getLogger(__name__)
 # The Google library quotes the provider's own error text when it retries.

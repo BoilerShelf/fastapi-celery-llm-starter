@@ -91,7 +91,15 @@ class Worker:
         self.log = log
         with log.open("a") as out:
             self.process = subprocess.Popen(
-                [sys.executable, "-m", "celery", "-A", "app.worker", "worker", "-c", "4"]
+                # The command from the README. "python -m celery" has another import path.
+                [
+                    str(Path(sys.executable).parent / "celery"),
+                    "-A",
+                    "app.worker",
+                    "worker",
+                    "-c",
+                    "4",
+                ]
                 + ["-l", "info", "-n", f"test-{time.time_ns()}@%h"],
                 cwd=BACKEND,
                 env=os.environ.copy(),

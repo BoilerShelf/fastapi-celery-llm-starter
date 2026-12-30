@@ -176,11 +176,11 @@ The packages for all of these are installed by default.
 
 For your own model, set `MODEL_PROVIDER=custom` and `MODEL_FACTORY=module:function`. The function takes no arguments and returns a LangChain chat model or a LlamaIndex LLM. Put the module in `backend/` and rebuild with `docker compose up --build`. Switch off your model's own retries, so that `attempts` counts real calls. A LlamaIndex model does not report why it stopped, so for it only an empty reply is caught, not a cut-off one.
 
-**What has been checked.** On 2026-12-29, on Linux, without Docker, with a Redis 8.0.5 server, the API and a real Celery worker, `google_genai` with `gemini-3.5-flash-lite` answered real requests: a short and a long text, and a text that told the model to reply with one other word, which it did not do. Also run: a job sent before the worker started, a worker stopped during a job, a worker killed during a job, a wrong key and no key.
+**What has been checked.** On 2026-12-30, on Linux, without Docker, `openai` with `gpt-6-luna` answered three real requests through the API, Redis and a Celery worker: a short text, a longer text and a text that told the model to reply with one other word, which it did not do. On 2026-12-29, on Linux, without Docker, with a Redis 8.0.5 server, the API and a real Celery worker, `google_genai` with `gemini-3.5-flash-lite` answered real requests: a short and a long text, and a text that told the model to reply with one other word, which it did not do. Also run: a job sent before the worker started, a worker stopped during a job, a worker killed during a job, a wrong key and no key.
 
 On 2026-12-30 `docker compose up` was run on Linux with a stand-in model set through `MODEL_FACTORY`: a finished job, a retry, a refused job, a request without a key, and stopping the worker during a job.
 
-Not run: OpenAI (the default), Anthropic, Groq, LlamaIndex and custom models against a real provider, a retry against a real provider, macOS, Windows. Confirm your key and model id on first use.
+Not run: Anthropic, Groq, LlamaIndex and custom models against a real provider, a retry against a real provider, macOS, Windows. Confirm your key and model id on first use.
 
 ## Configuration
 

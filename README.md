@@ -6,6 +6,8 @@ Run slow LLM calls in the background with FastAPI, Celery and Redis: the API ret
 
 The example job is a text summary. Replace it with your own slow AI task. You bring the model: add your own API key, or plug in your own LangChain or LlamaIndex model. Without a key the app still starts, and sending a job returns a clear error that names the variable to set.
 
+Need the full application? See [BoilerShelf AI SaaS Core](https://www.boilershelf.com/store/micro-saas-products/boilershelf-ai-saas-core?utm_source=github&utm_medium=readme&utm_campaign=fastapi-celery-llm-starter).
+
 ## Example: an LLM job from queued to succeeded
 
 A real run with `gemini-3.5-flash-lite` on a made-up text. The reply to `POST`, at once:
@@ -251,6 +253,18 @@ A saved job history, cancelling a job, a list of jobs, progress in percent, sche
 ## Taking it further
 
 To use this for real you would add: job records in a database, accounts and limits per user, a cancel button, a record of tokens and cost, and an alert when jobs start failing.
+
+## Free kit or full kit
+
+| | This free kit | [BoilerShelf AI SaaS Core](https://www.boilershelf.com/store/micro-saas-products/boilershelf-ai-saas-core?utm_source=github&utm_medium=readme&utm_campaign=fastapi-celery-llm-starter) |
+|---|---|---|
+| Interface | API only | Next.js dashboard |
+| Celery is used for | The slow model call | Usage logging, calculations and diagnostics |
+| Data | Job records in Redis, removed after an hour | PostgreSQL with Alembic migrations |
+| Accounts | None | Users, roles and invitations |
+| Billing | None | Stripe in the Multi-Tenant edition |
+
+The full kit column comes from its product page. Editions differ.
 
 ## FAQ
 
